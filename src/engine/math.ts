@@ -118,6 +118,7 @@ export function minMaxNorm(value: number, min: number, max: number): number {
 export function crossSectionalRank(values: number[]): number[] {
   const n = values.length
   if (n === 0) return []
+  if (n === 1) return [0]
   const sorted = [...values].map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v)
   const ranks = new Array(n).fill(0)
   sorted.forEach(({ i }, rank) => {
